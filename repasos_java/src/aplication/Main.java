@@ -1,31 +1,38 @@
 package aplication;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Main {
-    public static void main(String[] args) {
+        final static int CURRENT_YEAR = 2026;
+        static List<Integer> ageStudentsList = new ArrayList<>();
+        public static void main(String[] args) {
+            final String GREETING_MESSAGE = "Saludo estudiantes de java";
 
-        System.out.println("Hello world");
 
-        String nombre = "Juan David";
-        int edad = 17;
-        boolean masculino = true;
+            String[] namesStudents = {"Alejo" , "Juan" , "Isabela" , "Camilo" , "Laura"};
+            int[] birthYears = {2000, 1998, 2002, 1995, 2001} ;
 
-        System.out.println("Hi, my name is " + nombre);
-        System.out.println("I am " + edad);
-        System.out.println("Am I male? Of course its " + masculino);
-
-        int año_actual = 2026;
-        final int AÑO_NACIMIENTO = 2009;
-        int calculo_edad = año_actual - AÑO_NACIMIENTO;
-
-        System.out.println("By maths I can calculate I am: " + calculo_edad);
-
-        for(int i = 1; i < 11; i++){
-            System.out.println(i);
+            showMessage(GREETING_MESSAGE);
+            listStudents(namesStudents, fillAgesList(birthYears));
         }
-
-
-
-
-
-    }
-}
+        static void showMessage(String message){
+            System.out.println(message);
+        }
+        static int calculateAge(int birthYear){
+            return CURRENT_YEAR - birthYear;
+        }
+        static List<Integer> fillAgesList(int[] birthYears) {
+            for (int birthYear : birthYears) {
+                int age = calculateAge(birthYear);
+                ageStudentsList.add(age);
+            }
+            return ageStudentsList;
+        }
+        static void listStudents(String[] namesStudents, List<Integer> agesStudents) {
+            showMessage("Lista de estudiantes");
+            for (int i = 0; i < namesStudents.length; i++) {
+                showMessage(namesStudents[i] + " - Edad:" + agesStudents.get(i));
+            }
+        }
+     }
